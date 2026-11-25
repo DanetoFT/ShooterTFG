@@ -10,7 +10,7 @@ public class Roulette : MonoBehaviour
     public float StopPower = 400f;        // frenado
 
     private float angularSpeed;
-    private bool spinning;
+    private bool spinning = false;
 
     private float timer;
 
@@ -71,7 +71,7 @@ public class Roulette : MonoBehaviour
 
             timer += Time.deltaTime;
 
-            if (timer >= 0.5f)
+            if (timer >= .5f)
             {
                 particulasWin.Play();
                 spinning = false;
