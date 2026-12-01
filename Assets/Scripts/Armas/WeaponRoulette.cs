@@ -2,24 +2,24 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Ruleta de armas basada en animaciones (sin fÌsicas).
+/// Ruleta de armas basada en animaciones (sin f√≠sicas).
 /// Animator necesario:
-///   Par·metros: Trigger "Spin", Trigger "Stop", Int "Result"
+///   Par√°metros: Trigger "Spin", Trigger "Stop", Int "Result"
 ///   Estados:    Idle, Spinning (loop), Stop_0 ... Stop_5 (sin loop, acaban en el color correspondiente)
 ///   Transiciones:
 ///     Any State -> Spinning        (Spin, sin Exit Time, "Can Transition To Self" desactivado)
 ///     Spinning  -> Stop_N          (Stop + Result Equals N, sin Exit Time)
 /// </summary>
-public class WeaponRoullette : MonoBehaviour
+public class WeaponRoulette : MonoBehaviour
 {
     [Header("Armas (mismo orden que los colores de la ruleta)")]
     [Tooltip("0 Rojo, 1 Azul, 2 Naranja, 3 Amarillo, 4 Morado, 5 Verde")]
     [SerializeField] private Gun[] guns = new Gun[6];
 
-    [Header("AnimaciÛn")]
+    [Header("Animaci√≥n")]
     [SerializeField] private Animator animator;
-    [SerializeField] private float spinDuration = 2f;   // cu·nto tiempo gira r·pido
-    [SerializeField] private float stopDuration = 1f;   // duraciÛn de los clips Stop_N
+    [SerializeField] private float spinDuration = 2f;   // cu√°nto tiempo gira r√°pido
+    [SerializeField] private float stopDuration = 1f;   // duraci√≥n de los clips Stop_N
     [SerializeField] private float respinDelay = 0.5f;  // pausa tras vaciar el cargador
     [SerializeField] private bool spinOnStart = true;
 
@@ -33,7 +33,7 @@ public class WeaponRoullette : MonoBehaviour
     public Gun CurrentGun { get; private set; }
     public bool IsSpinning { get; private set; }
 
-    /// <summary>Solo se puede girar si no est· girando y no hay arma equipada.</summary>
+    /// <summary>Solo se puede girar si no est√° girando y no hay arma equipada.</summary>
     public bool CanSpin => !IsSpinning && CurrentGun == null;
 
     private void Start()
@@ -54,7 +54,7 @@ public class WeaponRoullette : MonoBehaviour
     {
         IsSpinning = true;
 
-        // Random.Range con int excluye el m·ximo: devuelve 0..5 (equivale a tu 1..6)
+        // Random.Range con int excluye el m√°ximo: devuelve 0..5 (equivale a tu 1..6)
         int result = Random.Range(0, guns.Length);
 
         animator.SetInteger(ResultHash, result);
@@ -62,8 +62,8 @@ public class WeaponRoullette : MonoBehaviour
         animator.SetTrigger(SpinHash);
         yield return new WaitForSeconds(spinDuration);
 
-        // Si el trigger Spin no se consumiÛ (p. ej. el Animator ya empezaba en Spinning),
-        // seguirÌa "cargado" y Any State lo dispararÌa nada m·s entrar en Stop_N.
+        // Si el trigger Spin no se consumi√≥ (p. ej. el Animator ya empezaba en Spinning),
+        // seguir√≠a "cargado" y Any State lo disparar√≠a nada m√°s entrar en Stop_N.
         animator.ResetTrigger(SpinHash);
         animator.SetTrigger(StopHash);
         yield return new WaitForSeconds(stopDuration);
